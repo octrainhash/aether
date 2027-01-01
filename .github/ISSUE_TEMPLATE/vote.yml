@@ -1,0 +1,9 @@
+name: I want Aether on my device
+description: Vote for the next version
+title: "I want Aether on "
+body:
+  - type: dropdown
+    attributes: { label: Which one, options: [Android phone or tablet, iPhone or iPad, Mac, Linux, Something else] }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Your device, description: "For example: iPad Air, Galaxy S24, MacBook M2, Ubuntu. Leave empty if you like." }

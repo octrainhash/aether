@@ -1,0 +1,11 @@
+name: Something isn't working
+description: Tell us what happened
+body:
+  - type: dropdown
+    attributes: { label: Device, options: [Windows 11, Windows 10] }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: What happened, description: "What you pressed, what you expected, and what it did instead. Please leave out logins, keys and add-on addresses." }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Problem report, description: "On Windows: Settings, About, Copy problem report. Leave empty if you don't have one." }
