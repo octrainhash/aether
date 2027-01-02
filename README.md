@@ -186,6 +186,10 @@ To carry Aether on a drive, copy the installed folder there and make an empty fo
 
 Open an **[issue](https://github.com/octrainhash/aether/issues)** and say which device you use and what happened. On Windows, **Settings → About → Copy problem report** copies details about playback and casting, without film names or accounts.
 
+### Known problems
+
+- **[Simple mode sometimes doesn't pick a source](https://github.com/octrainhash/aether/issues/1)**, even when there are good ones. Until the next update, turn simple mode off in **Settings → Playback** and pick one yourself.
+
 ## 💡 What inspired it
 
 Aether grew out of using many good apps and wanting one place for all of it. Ideas came from:
