@@ -1,0 +1,74 @@
+name: iPad
+on:
+  push: { branches: [ipad-build], paths: ['ipad/**', '.github/workflows/ipad.yml'] }
+  workflow_dispatch: {}
+permissions: { contents: write }
+concurrency: { group: ipad, cancel-in-progress: true }
+env:
+  TORRSERVER: 608b05e15da861cba48de98dfaa094155fd2620e
+jobs:
+  torrents:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - id: kept
+        uses: actions/cache@v4
+        with:
+          path: TorrServerKit.xcframework
+          key: torrserverkit-${{ env.TORRSERVER }}-1
+      - if: steps.kept.outputs.cache-hit != 'true'
+        uses: actions/setup-go@v5
+        with: { go-version: '1.26', cache: false }
+      - name: TorrServer for iPad
+        if: steps.kept.outputs.cache-hit != 'true'
+        run: |
+          set -eo pipefail; git init -q ts; cd ts; git fetch -q --depth 1 https://github.com/YouROK/TorrServer $TORRSERVER; git checkout -q FETCH_HEAD; cd server/mobile/torrserverkit
+          export PATH="$(go env GOPATH)/bin:$PATH"; go install golang.org/x/mobile/cmd/gomobile@latest; go install golang.org/x/mobile/cmd/gobind@latest; gomobile init; go mod tidy
+          gomobile bind -target=ios,iossimulator -iosversion=16.0 -tags=nosqlite -ldflags="-s -w -checklinkname=0" -trimpath -o "$GITHUB_WORKSPACE/TorrServerKit.xcframework" .
+          find "$GITHUB_WORKSPACE/TorrServerKit.xcframework" -name "*.h" | xargs grep -h "EXPORT" | sort -u
+      - uses: actions/upload-artifact@v4
+        with: { name: kit, path: TorrServerKit.xcframework, retention-days: 1 }
+  app:
+    needs: torrents
+    runs-on: macos-15
+    timeout-minutes: 60
+    strategy: { fail-fast: false, max-parallel: 2, matrix: { what: [ipa, ipad, iphone] } }
+    defaults: { run: { working-directory: ipad } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: kit, path: kit }
+      - name: Parts
+        run: |
+          mkdir -p out build/engine build/include build/TorrServerKit.xcframework; cp -R ../kit/* build/TorrServerKit.xcframework/; xcodebuild -version | tee out/xcode.txt
+          brew install xcodegen ffmpeg > /dev/null
+          npm pack @comapeo/nodejs-mobile-react-native@18.20.4-2 > /dev/null; tar xzf comapeo-*.tgz
+          cp -R package/ios/NodeMobile.xcframework build/; for h in node_api js_native_api node_api_types js_native_api_types; do cp package/ios/libnode/include/node/$h.h build/include/; done
+          unzip -q engine.zip -d build/engine; rm -rf package comapeo-*.tgz; xcodegen generate
+      - name: The app itself
+        if: matrix.what == 'ipa'
+        run: |
+          set -o pipefail; xcodebuild -project Aether.xcodeproj -scheme Aether -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath dd CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build > device.log 2>&1 || { grep -E "error:|fatal|ld: |Undefined" device.log | sort -u | head -60 | tee out/errors.txt; exit 1; }
+          mkdir -p Payload; cp -R dd/Build/Products/Release-iphoneos/Aether.app Payload/; zip -qry out/Aether.ipa Payload; ls -la out Payload/Aether.app | tee out/files.txt; (cd out; split -b 90m Aether.ipa Aether.ipa.part-; shasum -a 256 Aether.ipa > ipa.sha; rm Aether.ipa)
+      - name: Try it
+        if: matrix.what != 'ipa'
+        timeout-minutes: 45
+        run: |
+          set -o pipefail; xcodebuild -project Aether.xcodeproj -scheme Aether -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath ds CODE_SIGNING_ALLOWED=NO ARCHS=arm64 ONLY_ACTIVE_ARCH=NO build > sim.log 2>&1 || { grep -E "error:|ld: |Undefined" sim.log | sort -u | head -40 | tee out/errors-sim.txt; exit 1; }
+          cd try; npm init -y > /dev/null; npm i --no-audit --no-fund webtorrent@3 bittorrent-tracker@11 > /dev/null 2>&1; cd ..
+          NAME=${{ matrix.what }} DEVICE="${{ matrix.what == 'ipad' && 'iPad (Pro|Air)' || 'iPhone 1[5-9]' }}" APP=ds/Build/Products/Debug-iphonesimulator/Aether.app OUT=out node try/try.mjs; cp ~/Library/Logs/DiagnosticReports/Aether* out/ || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: out-${{ matrix.what }}
+          path: ipad/out
+          retention-days: 1
+  over:
+    needs: app
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'out-*', merge-multiple: true, path: out }
+      - run: |
+          mkdir -p out; cd out; git init -q; git checkout -qb ci; git config user.name ci; git config user.email ci@users.noreply.github.com; git add -A; git commit -qm "$GITHUB_RUN_NUMBER ${GITHUB_SHA::7} torrents:${{ needs.torrents.result }} app:${{ needs.app.result }}" --allow-empty; git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" ci

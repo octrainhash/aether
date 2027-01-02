@@ -1,0 +1,59 @@
+name: Aether
+options: { bundleIdPrefix: app.aether, deploymentTarget: { iOS: "16.0" }, createIntermediateGroups: true }
+packages:
+  MPVKit: { url: https://github.com/mpvkit/MPVKit.git, from: 0.40.0 }
+targets:
+  Aether:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: engine/sql.cpp
+      - path: build/engine
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - framework: build/NodeMobile.xcframework
+        embed: true
+      - framework: build/TorrServerKit.xcframework
+        embed: false
+      - sdk: libresolv.tbd
+      - sdk: Security.framework
+      - package: MPVKit
+        product: MPVKit
+      - sdk: libsqlite3.tbd
+      - sdk: VideoToolbox.framework
+      - sdk: AVKit.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.aether.media
+        PRODUCT_NAME: Aether
+        MARKETING_VERSION: 1.0.0
+        CURRENT_PROJECT_VERSION: 1
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "5.0"
+        SWIFT_OBJC_BRIDGING_HEADER: Sources/Aether-Bridging-Header.h
+        HEADER_SEARCH_PATHS: $(SRCROOT)/build/include
+        CLANG_CXX_LANGUAGE_STANDARD: c++17
+        ENABLE_BITCODE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGNING_ALLOWED: NO
+        EXCLUDED_ARCHS[sdk=iphonesimulator*]: x86_64
+    info:
+      path: build/Info.plist
+      properties:
+        CFBundleDisplayName: Aether
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: { UIColorName: Night }
+        UIBackgroundModes: [audio]
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        UIRequiresFullScreen: false
+        CADisableMinimumFrameDurationOnPhone: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        NSAppTransportSecurity: { NSAllowsArbitraryLoads: true, NSAllowsLocalNetworking: true }
+        NSLocalNetworkUsageDescription: Aether uses your home network for AirPlay, for your own PC, and for the people in your Watch Together room.
+        NSMicrophoneUsageDescription: For talking with the people in your Watch Together room.
+        ITSAppUsesNonExemptEncryption: false
