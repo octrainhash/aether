@@ -189,6 +189,8 @@ Open an **[issue](https://github.com/octrainhash/aether/issues)** and say which 
 ### Known problems
 
 - **[Simple mode sometimes doesn't pick a source](https://github.com/octrainhash/aether/issues/1)**, even when there are good ones. **It will be fixed by 10 January 2027.** Until then, turn simple mode off in **Settings → Playback** and pick one yourself.
+- **[Subtitles sometimes don't show when casting](https://github.com/octrainhash/aether/issues/2)**. For now, try a 1080p source that isn't HDR.
+- **[The TV shows a different time when casting](https://github.com/octrainhash/aether/issues/3)**. The film is in the right place, so go by the time on your PC.
 
 ## 💡 What inspired it
 
