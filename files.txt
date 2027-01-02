@@ -1,0 +1,19 @@
+out:
+total 196808
+drwxr-xr-x   4 runner  staff       128 Jan  2 02:38 .
+drwxr-xr-x  13 runner  staff       416 Jan  2 02:37 ..
+-rw-r--r--   1 runner  staff  87092770 Jan  2 02:38 Aether.ipa
+-rw-r--r--   1 runner  staff        30 Jan  2 02:36 xcode.txt
+
+Payload/Aether.app:
+total 198664
+drwxr-xr-x  10 runner  staff        320 Jan  2 02:37 .
+drwxr-xr-x   3 runner  staff         96 Jan  2 02:37 ..
+-rwxr-xr-x   1 runner  staff  101133272 Jan  2 02:37 Aether
+-rw-r--r--   1 runner  staff      12135 Jan  2 02:37 AppIcon60x60@2x.png
+-rw-r--r--   1 runner  staff      18152 Jan  2 02:37 AppIcon76x76@2x~ipad.png
+-rw-r--r--   1 runner  staff     540543 Jan  2 02:37 Assets.car
+drwxr-xr-x  12 runner  staff        384 Jan  2 02:37 engine
+drwxr-xr-x  30 runner  staff        960 Jan  2 02:37 Frameworks
+-rw-r--r--   1 runner  staff       1823 Jan  2 02:37 Info.plist
+-rw-r--r--   1 runner  staff          8 Jan  2 02:37 PkgInfo

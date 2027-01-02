@@ -1,0 +1,64 @@
+on iPhone 16 Pro (30C6870E-AA68-44A7-B12E-03E531DF4DD1) (Shutdown)
+ok    opens 2.7s 8 rows
+ok    a film (MKV) plays 10.4s 
+ok    a finger brings the buttons back, the list closes and the loaded part shows 4.6s 0:02 / 1:00
+ok    jumping shows the right time 5.2s 0:23 / 1:00
+ok    an old kind of film (AVI) plays, and shows how long it is 2.6s 0:01 / 1:00
+ok    an MP4 with its index at the end plays 2.2s 
+ok    a live channel plays 2.0s 
+ok    a plain live stream (TS) plays 2.2s 
+ok    a channel over a secure link plays 23.2s 
+ok    a torrent plays 3.4s 2.995 s
+ok    Apple's own player, for AirPlay, opens a film 2.5s [["ready",60000,""],["time",5000,""]]
+ok    a free film from the real internet opens 7.9s 7.469 s, people 4
+ok    the same torrent again is quick 2.2s 1.827 s
+ok    a torrent says who shares it 2.2s 2 people
+ok    a channel whose first address is dead moves to the next 2.4s 
+ok    a dead link says so 0.8s This link has expired or the file is gone. Pick another source.
+ok    downloading, and watching it meanwhile 6.2s getting 8 MB/s
+ok    the line to the engine drops, and nothing is lost or done twice 0.1s 
+ok    everything answers quickly while it downloads 2.1s 8 ms at most
+ok    the home page while it downloads 0.0s 47 ms
+ok    after leaving the app and coming back, it still answers 0.1s 
+FAIL  a film left open carries on after coming back 21.7s carries on: [12417,12417,0,""]
+ok    the download went on and is whole 0.0s 
+ok    a finished download plays 2.6s 
+ok    a torrent still plays after coming back 2.7s 
+FAIL  watch together: numbers meant for a browser are explained 0.0s The code has 8 letters and numbers, like K7QM-3XPD. Aether shows it on the Watch Party page.
+ok    every page opens 5.5s 5 pages
+ok    the report 0.0s Aether 1.0.0 on ios
+memory 321 MB, engine 36 MB, up 3 min
+torrents: TorrServer, built in
+slowest answer 529 ms
+
+Player
+02:45:10 vo/gpu-next/libplacebo Spent 4337.708 ms creating vulkan device (slow!)
+02:45:11 playing 1280x720  decoded by no
+02:45:15 playing 1280x720  decoded by no
+02:45:20 playing 1280x720  decoded by no
+02:45:25 playing 1280x720  decoded by no
+02:45:27 playing 1280x720  decoded by no
+02:45:30 playing 1280x720  decoded by no
+02:45:32 playing 1280x720  decoded by no
+02:45:34 ffmpeg mime type is not rfc8216 compliant
+02:45:55 playing 1920x1080  decoded by no
+02:45:58 playing 1280x720  decoded by no
+02:46:09 playing 1024x436  decoded by no
+02:46:11 playing 1280x720  decoded by no
+02:46:13 playing 1280x720  decoded by no
+02:46:15 ffmpeg http: HTTP error 404 Not Found
+02:46:15 stream Failed to open http://127.0.0.1/…
+02:46:15 playing 1280x720  decoded by no
+02:46:18 ffmpeg http: HTTP error 404 Not Found
+02:46:18 ffmpeg http: HTTP error 404 Not Found
+02:46:18 stream Failed to open http://127.0.0.1/…
+02:46:23 mkv Corrupt file detected. Trying to resync starting from position 18801148...
+02:46:23 playing 1280x720  decoded by no
+02:46:27 playing 1280x720  decoded by no
+02:47:34 mkv Corrupt file detected. Trying to resync starting from position 18801148...
+02:47:34 playing 1280x720  decoded by no
+02:47:37 playing 1280x720  decoded by no
+
+Engine
+
+2 failed
