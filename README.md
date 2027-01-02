@@ -188,7 +188,7 @@ Open an **[issue](https://github.com/octrainhash/aether/issues)** and say which 
 
 ### Known problems
 
-- **[Simple mode sometimes doesn't pick a source](https://github.com/octrainhash/aether/issues/1)**, even when there are good ones. Until the next update, turn simple mode off in **Settings → Playback** and pick one yourself.
+- **[Simple mode sometimes doesn't pick a source](https://github.com/octrainhash/aether/issues/1)**, even when there are good ones. **It will be fixed by 10 January 2027.** Until then, turn simple mode off in **Settings → Playback** and pick one yourself.
 
 ## 💡 What inspired it
 
